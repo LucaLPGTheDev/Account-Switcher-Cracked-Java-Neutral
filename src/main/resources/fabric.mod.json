@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "lpg_account_switcher",
+  "version": "${version}",
+  "name": "Account Switcher Made By -TheLucaLPG",
+  "description": "Adds buttons that open Meteor Client's existing account manager.",
+  "authors": ["TheLucaLPG"],
+  "environment": "client",
+  "entrypoints": {
+    "meteor": ["dev.thelucalpg.accountswitcher.AccountSwitcherAddon"]
+  },
+  "mixins": ["account-switcher.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "meteor-client": "*"
+  }
+}

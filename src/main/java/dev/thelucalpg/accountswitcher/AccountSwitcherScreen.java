@@ -96,7 +96,8 @@ public final class AccountSwitcherScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        // Avoid Screen's blur pass: other client mods may already have blurred this frame.
+        context.fill(0, 0, width, height, 0xC0101010);
         context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
         context.drawCenteredTextWithShadow(textRenderer,
             Text.literal("Choose a saved profile or add a local username."), width / 2, 39, 0xAAAAAA);

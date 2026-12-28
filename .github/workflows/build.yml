@@ -27,6 +27,14 @@ jobs:
       - name: Build remapped Fabric JAR
         run: gradle build
 
+      - name: Upload JARs to this Actions run
+        uses: actions/upload-artifact@v4
+        with:
+          name: account-switcher-jars
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Publish the actual JAR as a GitHub Release asset
         uses: softprops/action-gh-release@v2
         with:

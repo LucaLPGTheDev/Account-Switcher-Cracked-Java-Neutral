@@ -1,14 +1,19 @@
 package dev.thelucalpg.accountswitcher;
 
-import meteordevelopment.meteorclient.addons.MeteorAddon;
+import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.session.Session;
 
-public class AccountSwitcherAddon extends MeteorAddon {
+public final class AccountSwitcherAddon implements ClientModInitializer {
+    private static Session launcherSession;
+
     @Override
-    public void onInitialize() {
+    public void onInitializeClient() {
+        launcherSession = MinecraftClient.getInstance().getSession();
+        ProfileStore.load();
     }
 
-    @Override
-    public String getPackage() {
-        return "dev.thelucalpg.accountswitcher";
+    public static Session getLauncherSession() {
+        return launcherSession;
     }
 }
